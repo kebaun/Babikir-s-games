@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Babikir's Games — explore free-to-play PC and browser games, from today's biggest shooters to quick browser escapes.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Babikir's Games — Free-to-Play Discovery</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230071e3'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='40' font-weight='600' text-anchor='middle' fill='white'%3EB%3C/text%3E%3C/svg%3E">
+  <style>
+    /* ============================================================
+       Apple-inspired web design language — light theme
+       Tokens: ink + gray + one Action Blue accent.
+       Change --accent / --accent-hover / --link to re-theme.
+       ============================================================ */
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f5f7;
+      --card: #ffffff;
+      --ink: #1d1d1f;
+      --ink-secondary: #6e6e73;
+      --ink-tertiary: #86868b;
+      --hairline: #d2d2d7;
+      --hairline-soft: rgba(0, 0, 0, 0.08);
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --accent-soft: rgba(0, 113, 227, 0.08);
+      --link: #0066cc;
+      --focus: #0071e3;
+      --danger: #d70015;
+      --danger-soft: #fff1f0;
+      --success: #34c759;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+      --radius-card: 18px;
+      --radius-media: 12px;
+      --radius-pill: 980px;
+      --radius-mark: 8px;
+      --shadow-soft: 0 2px 12px rgba(0, 0, 0, 0.08);
+      --shadow-lift: 0 18px 40px rgba(0, 0, 0, 0.10), 0 2px 8px rgba(0, 0, 0, 0.04);
+      --ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+      --container: 1280px;
+      color-scheme: light;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+      scroll-padding-top: 68px;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: var(--font-sans);
+      font-size: 17px;
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    a {
+      color: var(--link);
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    ::selection {
+      background: rgba(0, 113, 227, 0.18);
+      color: var(--ink);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: clamp(16px, 4vw, 40px);
+    }
+
+    /* ---------- Skip link ---------- */
+    .skip-link {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 100;
+      display: inline-flex;
+      align-items: center;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1;
+      text-decoration: none;
+      transform: translateY(-200%);
+      transition: transform 0.16s ease;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+      color: #ffffff;
+    }
+
+    /* ---------- Sticky frosted navigation ---------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 250, 252, 0.92);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .site-header {
+        background: rgba(250, 250, 252, 0.8);
+        -webkit-backdrop-filter: saturate(180%) blur(20px);
+        backdrop-filter: saturate(180%) blur(20px);
+      }
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 52px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex: 0 0 auto;
+      color: var(--ink);
+      text-decoration: none;
+      border-radius: var(--radius-mark);
+    }
+
+    .brand__mark {
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-mark);
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .brand__name {
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand__accent {
+      color: var(--accent);
+    }
+
+    .header-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -0.005em;
+      white-space: nowrap;
+    }
+
+    .header-meta__dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--success);
+      flex: 0 0 auto;
+    }
+
+    /* ---------- Centered hero ---------- */
+    main {
+      flex: 1 0 auto;
+    }
+
+    .hero {
+      padding: 84px 0 40px;
+      text-align: center;
+    }
+
+    .hero__inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero h1 {
+      max-width: 980px;
+      margin: 0;
+      color: var(--ink);
+      font-size: clamp(2.5rem, 5.6vw, 5rem);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -0.022em;
+      text-wrap: balance;
+    }
+
+    .hero__line {
+      display: block;
+    }
+
+    .hero__line--muted {
+      color: var(--ink-secondary);
+    }
+
+    .hero__sub {
+      max-width: 640px;
+      margin: 22px auto 0;
+      color: var(--ink-secondary);
+      font-size: clamp(1.0625rem, 1.55vw, 1.3125rem);
+      font-weight: 400;
+      line-height: 1.42;
+      letter-spacing: 0.002em;
+      text-wrap: pretty;
+    }
+
+    /* ---------- Segmented tabs ---------- */
+    .tabs-wrap {
+      display: flex;
+      justify-content: center;
+      padding-bottom: 48px;
+    }
+
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      width: max-content;
+      max-width: 100%;
+      padding: 4px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+    }
+
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: var(--radius-pill);
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .tab:hover {
+      color: var(--ink);
+    }
+
+    .tab[aria-selected="true"] {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .tab[aria-selected="true"]:hover {
+      background: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .tab:focus-visible {
+      outline-offset: -2px;
+    }
+
+    /* ---------- Catalog band ---------- */
+    .catalog-band {
+      padding: 32px 0 80px;
+      background: var(--surface);
+    }
+
+    .catalog {
+      outline: none;
+    }
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 0 24px;
+      padding: 0 2px;
+    }
+
+    .status-text {
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.4;
+      letter-spacing: -0.005em;
+    }
+
+    .status-text[data-state="error"] {
+      color: var(--ink);
+    }
+
+    .source-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--link);
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.4;
+      letter-spacing: -0.005em;
+      text-decoration: none;
+      white-space: nowrap;
+      border-radius: 6px;
+      transition: color 0.16s ease;
+    }
+
+    .source-link svg {
+      width: 12px;
+      height: 12px;
+      flex: 0 0 auto;
+      transition: transform 0.16s ease;
+    }
+
+    .source-link:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .source-link:hover svg {
+      transform: translate(1px, -1px);
+    }
+
+    /* ---------- Game grid & Store-style tiles ---------- */
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .game-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
+      border-radius: var(--radius-card);
+      background: var(--card);
+      box-shadow: none;
+      transition: transform 0.35s var(--ease-standard), box-shadow 0.35s var(--ease-standard);
+    }
+
+    .game-card:focus-within {
+      transform: translateY(-4px);
+      box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.22), var(--shadow-lift);
+    }
+
+    .card__media {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: var(--surface);
+      text-decoration: none;
+    }
+
+    .card__fallback {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink-tertiary);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: 0.045em;
+      text-transform: uppercase;
+    }
+
+    .card__fallback svg {
+      width: 30px;
+      height: 30px;
+    }
+
+    .card__img {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s var(--ease-standard);
+    }
+
+    .card__body {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 22px 24px 20px;
+    }
+
+    .card__title {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+      min-height: 2.5em;
+      margin: 0;
+      color: var(--ink);
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.008em;
+      overflow-wrap: anywhere;
+    }
+
+    .card__title-link {
+      color: inherit;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: color 0.16s ease;
+    }
+
+    .card__title-link:hover {
+      color: var(--link);
+    }
+
+    .card__desc {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+      min-height: 3em;
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.5;
+      letter-spacing: -0.004em;
+      overflow-wrap: anywhere;
+    }
+
+    .card__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      max-width: 100%;
+      padding: 6px 10px;
+      overflow: hidden;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.005em;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .tag--genre {
+      background: var(--accent-soft);
+      color: var(--link);
+    }
+
+    .tag--platform {
+      background: var(--surface);
+      color: var(--ink-secondary);
+    }
+
+    .card__footer {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 24px 16px;
+      border-top: 1px solid var(--hairline-soft);
+      background: var(--card);
+    }
+
+    .card__meta {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .card__meta--right {
+      flex: 0 0 auto;
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    .card__meta-label {
+      color: var(--ink-tertiary);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: 0.045em;
+      text-transform: uppercase;
+    }
+
+    .card__meta-value {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      max-width: 100%;
+      overflow: hidden;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.4;
+      letter-spacing: -0.005em;
+      overflow-wrap: anywhere;
+    }
+
+    /* Keep footers in a row aligned on multi-column layouts; long developer names wrap to two lines. */
+    @media (min-width: 641px) {
+      .card__meta-value {
+        min-height: 2.8em;
+      }
+    }
+
+    .card__meta--right .card__meta-value {
+      display: block;
+      min-height: 0;
+      overflow: visible;
+      white-space: nowrap;
+      overflow-wrap: normal;
+    }
+
+    @media (hover: hover) {
+      .game-card:not(.game-card--skeleton):hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lift);
+      }
+
+      .game-card:not(.game-card--skeleton):hover .card__img {
+        transform: scale(1.03);
+      }
+    }
+
+    /* ---------- Skeleton loading ---------- */
+    .game-card--skeleton {
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .skeleton {
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #e8e8ed;
+    }
+
+    .skeleton::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.72) 50%, rgba(255, 255, 255, 0) 100%);
+      animation: shimmer 1.4s ease-in-out infinite;
+    }
+
+    .skeleton--media {
+      aspect-ratio: 16 / 9;
+      border-radius: 0;
+    }
+
+    .skeleton-body {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 22px 24px 20px;
+    }
+
+    .skeleton--title {
+      width: 66%;
+      height: 22px;
+      margin-bottom: 30px;
+    }
+
+    .skeleton--line {
+      width: 100%;
+      height: 12px;
+    }
+
+    .skeleton--line-short {
+      width: 78%;
+    }
+
+    .skeleton-tags {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .skeleton--tag {
+      width: 64px;
+      height: 26px;
+      border-radius: var(--radius-pill);
+    }
+
+    .skeleton--tag-wide {
+      width: 112px;
+    }
+
+    .skeleton-footer {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 82px;
+      padding: 20px 24px 24px;
+      border-top: 1px solid var(--hairline-soft);
+    }
+
+    .skeleton-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .skeleton-meta--right {
+      align-items: flex-end;
+    }
+
+    .skeleton--label {
+      width: 56px;
+      height: 8px;
+    }
+
+    .skeleton--label-short {
+      width: 48px;
+    }
+
+    .skeleton--meta {
+      width: 86px;
+      height: 11px;
+    }
+
+    .skeleton--meta-short {
+      width: 64px;
+    }
+
+    /* ---------- Empty & error states ---------- */
+    .state-box {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 380px;
+      padding: 64px 24px;
+      border-radius: var(--radius-card);
+      background: var(--card);
+      text-align: center;
+    }
+
+    .state-box__icon {
+      display: grid;
+      place-items: center;
+      width: 56px;
+      height: 56px;
+      margin-bottom: 20px;
+      border-radius: 16px;
+      background: var(--surface);
+      color: var(--accent);
+    }
+
+    .state-box__icon svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .state-box--error .state-box__icon {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .state-box h2 {
+      margin: 0 0 8px;
+      color: var(--ink);
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.005em;
+    }
+
+    .state-box p {
+      max-width: 430px;
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 1.47;
+      letter-spacing: -0.01em;
+    }
+
+    .retry-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 44px;
+      margin-top: 24px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      transition: background-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .retry-btn svg {
+      width: 16px;
+      height: 16px;
+      flex: 0 0 auto;
+    }
+
+    .retry-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .retry-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* ---------- Footer ---------- */
+    .site-footer {
+      flex: 0 0 auto;
+      border-top: 1px solid var(--hairline);
+      background: var(--surface);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 32px;
+      flex-wrap: wrap;
+      padding-top: 28px;
+      padding-bottom: 32px;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.4;
+      letter-spacing: -0.005em;
+    }
+
+    .footer-brand strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .brand__mark--small {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+    }
+
+    .footer-credit {
+      max-width: 640px;
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.5;
+      letter-spacing: -0.005em;
+    }
+
+    .footer-credit a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    .footer-credit a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .noscript-note {
+      max-width: 720px;
+      margin: 24px auto;
+      padding: 18px 24px;
+      border-radius: var(--radius-card);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 15px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    /* ---------- Animations ---------- */
+    @keyframes shimmer {
+      100% {
+        transform: translateX(100%);
+      }
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1067px) {
+      .hero {
+        padding: 76px 0 36px;
+      }
+
+      .catalog-band {
+        padding: 28px 0 64px;
+      }
+
+      .game-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding-inline: 16px;
+      }
+
+      .header-inner {
+        height: 48px;
+        gap: 10px;
+      }
+
+      .header-meta {
+        display: none;
+      }
+
+      .brand {
+        gap: 8px;
+      }
+
+      .brand__mark {
+        width: 26px;
+        height: 26px;
+        border-radius: 7px;
+        font-size: 0.92rem;
+      }
+
+      .brand__name {
+        font-size: 17px;
+      }
+
+      .hero {
+        padding: 56px 0 30px;
+      }
+
+      .hero__sub {
+        max-width: 460px;
+        margin-top: 16px;
+        font-size: 17px;
+        line-height: 1.47;
+      }
+
+      .tabs-wrap {
+        padding-bottom: 32px;
+      }
+
+      .tab {
+        padding: 0 14px;
+        font-size: 13px;
+      }
+
+      .catalog-band {
+        padding: 24px 0 48px;
+      }
+
+      .status-bar {
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+
+      .status-text,
+      .source-link {
+        font-size: 12px;
+      }
+
+      .game-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .card__body {
+        padding: 20px 20px 18px;
+      }
+
+      .card__title {
+        font-size: 20px;
+      }
+
+      .card__footer {
+        padding: 13px 20px 15px;
+      }
+
+      .skeleton-body {
+        padding: 20px 20px 18px;
+      }
+
+      .skeleton-footer {
+        padding: 18px 20px 20px;
+      }
+
+      .state-box {
+        min-height: 320px;
+        padding: 44px 20px;
+      }
+
+      .state-box h2 {
+        font-size: 24px;
+      }
+
+      .state-box p {
+        font-size: 15px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding-top: 24px;
+        padding-bottom: 28px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .status-bar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .skeleton::after {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to games</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Babikir's Games — back to top">
+        <span class="brand__mark" aria-hidden="true">B</span>
+        <span class="brand__name">Babikir's <span class="brand__accent">Games</span></span>
+      </a>
+      <div class="header-meta">
+        <span class="header-meta__dot" aria-hidden="true"></span>
+        <span>Fresh from FreeToGame</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <h1 id="hero-title">
+          <span class="hero__line">Find your next</span>
+          <span class="hero__line hero__line--muted">favorite game.</span>
+        </h1>
+        <p class="hero__sub">Explore free-to-play PC and browser games, from today's biggest shooters to quick browser escapes.</p>
+      </div>
+    </section>
+
+    <div class="container tabs-wrap">
+      <nav id="tabs" class="tabs" role="tablist" aria-label="Game collections"></nav>
+    </div>
+
+    <div class="catalog-band">
+      <div class="container">
+        <section id="catalog-panel" class="catalog" role="tabpanel" aria-labelledby="tab-popular" tabindex="-1">
+          <div class="status-bar">
+            <p id="status-text" class="status-text" role="status" aria-live="polite" aria-atomic="true" data-state="loading">Loading games…</p>
+            <a class="source-link" href="https://www.freetogame.com/" target="_blank" rel="noopener noreferrer">
+              <span>Source: FreeToGame.com</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7"/>
+                <path d="M8 7h9v9"/>
+              </svg>
+            </a>
+          </div>
+          <div id="game-grid" class="game-grid" aria-busy="true"></div>
+        </section>
+      </div>
+    </div>
+
+    <noscript>
+      <p class="noscript-note">Babikir's Games needs JavaScript to load the live game catalog from FreeToGame.com. Please enable JavaScript and reload the page.</p>
+    </noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand__mark brand__mark--small" aria-hidden="true">B</span>
+        <span><strong>Babikir's Games</strong> — free-to-play discovery.</span>
+      </div>
+      <p class="footer-credit">Game data and imagery courtesy of <a href="https://www.freetogame.com/" target="_blank" rel="noopener noreferrer">FreeToGame.com</a>. All titles and trademarks belong to their respective owners.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ============================================================
+         Configuration
+         ============================================================ */
+      const API_BASE = 'https://www.freetogame.com/api';
+      const CORS_PROXY = 'https://api.allorigins.win/raw?url=';
+      const CACHE_KEY = 'babikir_games_cache';          // Single localStorage key shared by all tabs
+      const CACHE_TTL_MS = 5 * 60 * 1000;               // 5 minutes
+      const SKELETON_COUNT = 8;
+      const DEFAULT_TAB_ID = 'popular';
+
+      // Tab -> FreeToGame endpoint mapping. Add or reorder tabs here.
+      const TABS = Object.freeze([
+        { id: 'popular',  label: 'Most Popular',  endpoint: '/games?sort-by=popularity' },
+        { id: 'pc',       label: 'PC Games',      endpoint: '/games?platform=pc' },
+        { id: 'browser',  label: 'Browser Games', endpoint: '/games?platform=browser' },
+        { id: 'shooters', label: 'Shooters',      endpoint: '/games?category=shooter' },
+        { id: 'all',      label: 'All Games',     endpoint: '/games' }
+      ]);
+
+      const EMPTY_ICON = `
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.2-3.2"></path>
+          <path d="M8.5 11h5"></path>
+        </svg>`;
+
+      const ERROR_ICON = `
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10.3 3.6 2.7 17a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0Z"></path>
+          <path d="M12 9v4"></path>
+          <path d="M12 17h.01"></path>
+        </svg>`;
+
+      const RETRY_ICON = `
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 11a8 8 0 1 0-2.35 6.35"></path>
+          <path d="M20 4v7h-7"></path>
+        </svg>`;
+
+      const FALLBACK_ICON = `
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+          <circle cx="8.5" cy="9.5" r="1.4"></circle>
+          <path d="m21 15-4.6-4.6L7 20"></path>
+        </svg>`;
+
+      /* ============================================================
+         DOM references
+         ============================================================ */
+      const tabsEl = document.getElementById('tabs');
+      const catalogPanel = document.getElementById('catalog-panel');
+      const statusText = document.getElementById('status-text');
+      const grid = document.getElementById('game-grid');
+
+      /* ============================================================
+         State
+         ============================================================ */
+      let activeTabId = null;
+      let activeController = null;   // AbortController for the in-flight request, if any
+      let latestRequestId = 0;       // Guards against stale responses after fast tab switches
+
+      /* ============================================================
+         Safe value helpers
+         ============================================================ */
+      const HTML_ESCAPES = Object.freeze({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      });
+
+      /** Escape every API-supplied string before it goes into innerHTML / an attribute. */
+      function escapeHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, (character) => HTML_ESCAPES[character]);
+      }
+
+      /** Collapse whitespace and guarantee a non-empty display string. */
+      function asText(value, fallback) {
+        if (value === null || value === undefined) return fallback;
+        const text = String(value).replace(/\s+/g, ' ').trim();
+        return text || fallback;
+      }
+
+      /** Only allow absolute http(s) URLs in href/src attributes. */
+      function safeHttpUrl(value) {
+        if (typeof value !== 'string') return '';
+        const raw = value.trim();
+        if (!raw) return '';
+        try {
+          const parsed = new URL(raw);
+          return (parsed.protocol === 'http:' || parsed.protocol === 'https:') ? parsed.href : '';
+        } catch (error) {
+          return '';
+        }
+      }
+
+      /** Normalize one API game into the shape the card renderer expects. */
+      function normalizeGame(raw) {
+        const game = (raw && typeof raw === 'object') ? raw : {};
+        return {
+          id: game.id ?? '',
+          title: asText(game.title, 'Untitled game'),
+          thumbnail: safeHttpUrl(game.thumbnail),
+          short_description: asText(game.short_description, 'No description available for this game yet.'),
+          genre: asText(game.genre, 'Unknown genre'),
+          platform: asText(game.platform, 'Unknown platform'),
+          developer: asText(game.developer, 'Unknown developer'),
+          release_date: asText(game.release_date, ''),
+          game_url: safeHttpUrl(game.game_url)
+        };
+      }
+
+      function normalizeGameList(list) {
+        if (!Array.isArray(list)) return [];
+        return list
+          .filter((item) => item && typeof item === 'object' && !Array.isArray(item))
+          .map(normalizeGame);
+      }
+
+      /** Turn an ISO date into a friendly label without timezone off-by-one bugs. */
+      function formatReleaseDate(value) {
+        const raw = asText(value, '');
+        if (!raw) return { text: 'TBA', iso: '' };
+
+        const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+        if (!match) return { text: raw, iso: '' };
+
+        const year = Number(match[1]);
+        const month = Number(match[2]);
+        const day = Number(match[3]);
+        const date = new Date(Date.UTC(year, month - 1, day));
+        const isValid = date.getUTCFullYear() === year
+          && date.getUTCMonth() === month - 1
+          && date.getUTCDate() === day;
+
+        if (!isValid) return { text: raw, iso: '' };
+
+        return {
+          text: date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }),
+          iso: raw
+        };
+      }
+
+      /* ============================================================
+         localStorage cache (one key, one entry per tab)
+         Shape: { "<tabId>": { savedAt: <ms timestamp>, games: [...] }, ... }
+         ============================================================ */
+      function isFresh(savedAt) {
+        const timestamp = Number(savedAt);
+        if (!Number.isFinite(timestamp)) return false;
+        const age = Date.now() - timestamp;
+        return age >= -60000 && age < CACHE_TTL_MS;
+      }
+
+      function readCacheStore() {
+        try {
+          const raw = localStorage.getItem(CACHE_KEY);
+          if (!raw) return {};
+          const parsed = JSON.parse(raw);
+          return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
+        } catch (error) {
+          console.warn('[Babikir\'s Games] Cache could not be read; fetching fresh data instead.', error);
+          return {};
+        }
+      }
+
+      function readCache(tabId) {
+        const store = readCacheStore();
+        const entry = store[tabId];
+        if (!entry || typeof entry !== 'object' || !Array.isArray(entry.games)) return null;
+        return isFresh(entry.savedAt) ? entry.games : null;
+      }
+
+      function writeCache(tabId, games) {
+        try {
+          const store = readCacheStore();
+          const now = Date.now();
+
+          // Drop expired entries so the single cache key stays small.
+          Object.keys(store).forEach((key) => {
+            if (!isFresh(store[key]?.savedAt)) delete store[key];
+          });
+
+          store[tabId] = { savedAt: now, games: games };
+          localStorage.setItem(CACHE_KEY, JSON.stringify(store));
+        } catch (error) {
+          // Quota errors or blocked storage should never break the page.
+          console.warn('[Babikir\'s Games] Cache could not be written; results are shown but not cached.', error);
+        }
+      }
+
+      /* ============================================================
+         Data fetching
+         ============================================================ */
+      function isAbortError(error, signal) {
+        return error?.name === 'AbortError' || Boolean(signal?.aborted);
+      }
+
+      async function requestGames(url, signal) {
+        const response = await fetch(url, {
+          method: 'GET',
+          headers: { Accept: 'application/json' },
+          cache: 'no-store',
+          signal: signal
+        });
+
+        if (!response.ok) {
+          throw new Error(`Request failed with HTTP ${response.status} ${response.statusText || ''}`.trim());
+        }
+
+        let payload;
+        try {
+          payload = await response.json();
+        } catch (parseError) {
+          throw new Error('The API response was not valid JSON.', { cause: parseError });
+        }
+
+        if (!Array.isArray(payload)) {
+          throw new Error('Unexpected API response: expected an array of games.');
+        }
+
+        return payload;
+      }
+
+      /**
+       * Try the direct FreeToGame API first (CORS is supported).
+       * If that fails for any reason other than an intentional abort,
+       * retry through the AllOrigins raw CORS proxy.
+       */
+      async function fetchGames(tab, signal) {
+        const directUrl = `${API_BASE}${tab.endpoint}`;
+
+        try {
+          const payload = await requestGames(directUrl, signal);
+          return normalizeGameList(payload);
+        } catch (directError) {
+          if (isAbortError(directError, signal)) throw directError;
+
+          console.warn(`[Babikir's Games] Direct API request failed for ${directUrl}; trying the CORS proxy.`, directError);
+
+          const proxyUrl = `${CORS_PROXY}${encodeURIComponent(directUrl)}`;
+          try {
+            const payload = await requestGames(proxyUrl, signal);
+            return normalizeGameList(payload);
+          } catch (proxyError) {
+            if (isAbortError(proxyError, signal)) throw proxyError;
+
+            const combinedError = new Error(`Both the direct API and the CORS proxy failed for ${directUrl}.`, { cause: proxyError });
+            combinedError.directError = directError;
+            combinedError.proxyError = proxyError;
+            throw combinedError;
+          }
+        }
+      }
+
+      /* ============================================================
+         Rendering
+         ============================================================ */
+      function setStatus(message, state) {
+        statusText.textContent = message;
+        statusText.dataset.state = state;
+      }
+
+      function renderTabs() {
+        tabsEl.innerHTML = TABS.map((tab) => `
+          <button
+            type="button"
+            class="tab"
+            role="tab"
+            id="tab-${tab.id}"
+            data-tab="${tab.id}"
+            aria-controls="catalog-panel"
+            aria-selected="false"
+            tabindex="-1"
+          >${escapeHtml(tab.label)}</button>
+        `).join('');
+      }
+
+      function updateTabs(tab) {
+        const buttons = tabsEl.querySelectorAll('[role="tab"]');
+        buttons.forEach((button) => {
+          const isSelected = button.dataset.tab === tab.id;
+          button.setAttribute('aria-selected', String(isSelected));
+          button.tabIndex = isSelected ? 0 : -1;
+        });
+        catalogPanel.setAttribute('aria-labelledby', `tab-${tab.id}`);
+      }
+
+      function skeletonTemplate() {
+        return `
+          <div class="game-card game-card--skeleton" aria-hidden="true">
+            <div class="skeleton skeleton--media"></div>
+            <div class="skeleton-body">
+              <div class="skeleton skeleton--title"></div>
+              <div class="skeleton skeleton--line"></div>
+              <div class="skeleton skeleton--line skeleton--line-short"></div>
+              <div class="skeleton-tags">
+                <span class="skeleton skeleton--tag"></span>
+                <span class="skeleton skeleton--tag skeleton--tag-wide"></span>
+              </div>
+            </div>
+            <div class="skeleton-footer">
+              <div class="skeleton-meta">
+                <span class="skeleton skeleton--label"></span>
+                <span class="skeleton skeleton--meta"></span>
+              </div>
+              <div class="skeleton-meta skeleton-meta--right">
+                <span class="skeleton skeleton--label skeleton--label-short"></span>
+                <span class="skeleton skeleton--meta skeleton--meta-short"></span>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      function renderLoading() {
+        setStatus('Loading games…', 'loading');
+        grid.setAttribute('aria-busy', 'true');
+        grid.innerHTML = Array.from({ length: SKELETON_COUNT }, skeletonTemplate).join('');
+      }
+
+      function gameCardTemplate(game) {
+        const hrefAttributes = game.game_url
+          ? ` href="${escapeHtml(game.game_url)}" target="_blank" rel="noopener noreferrer"`
+          : '';
+
+        const media = `
+          <span class="card__fallback" aria-hidden="true">
+            ${FALLBACK_ICON}
+            <span>No preview</span>
+          </span>
+          ${game.thumbnail ? `
+            <img
+              class="card__img"
+              src="${escapeHtml(game.thumbnail)}"
+              alt=""
+              loading="lazy"
+              decoding="async"
+              width="640"
+              height="360"
+              onerror="this.onerror=null;this.hidden=true;this.parentElement.classList.add('is-broken');"
+            >` : ''}
+        `;
+
+        const mediaOpen = game.game_url
+          ? `<a class="card__media${game.thumbnail ? '' : ' is-broken'}"${hrefAttributes} tabindex="-1" aria-hidden="true">`
+          : `<div class="card__media${game.thumbnail ? '' : ' is-broken'}">`;
+        const mediaClose = game.game_url ? '</a>' : '</div>';
+
+        const titleHtml = game.game_url
+          ? `<a class="card__title-link"${hrefAttributes}>${escapeHtml(game.title)}</a>`
+          : escapeHtml(game.title);
+
+        const release = formatReleaseDate(game.release_date);
+        const releaseHtml = release.iso
+          ? `<time datetime="${release.iso}">${escapeHtml(release.text)}</time>`
+          : escapeHtml(release.text);
+
+        return `
+          <article class="game-card">
+            ${mediaOpen}
+              ${media}
+            ${mediaClose}
+            <div class="card__body">
+              <h2 class="card__title">${titleHtml}</h2>
+              <p class="card__desc">${escapeHtml(game.short_description)}</p>
+              <div class="card__tags">
+                <span class="tag tag--genre">${escapeHtml(game.genre)}</span>
+                <span class="tag tag--platform">${escapeHtml(game.platform)}</span>
+              </div>
+            </div>
+            <footer class="card__footer">
+              <div class="card__meta">
+                <span class="card__meta-label">Developer</span>
+                <span class="card__meta-value" title="${escapeHtml(game.developer)}">${escapeHtml(game.developer)}</span>
+              </div>
+              <div class="card__meta card__meta--right">
+                <span class="card__meta-label">Released</span>
+                <span class="card__meta-value">${releaseHtml}</span>
+              </div>
+            </footer>
+          </article>`;
+      }
+
+      function renderGames(games) {
+        const safeGames = normalizeGameList(games);
+        const count = safeGames.length;
+
+        grid.setAttribute('aria-busy', 'false');
+
+        if (count === 0) {
+          setStatus('Showing 0 games', 'ready');
+          grid.innerHTML = `
+            <div class="state-box state-box--empty">
+              <div class="state-box__icon" aria-hidden="true">${EMPTY_ICON}</div>
+              <h2>No games found</h2>
+              <p>There aren't any games in this collection right now. Try another tab to keep exploring.</p>
+            </div>`;
+          return;
+        }
+
+        grid.innerHTML = safeGames.map(gameCardTemplate).join('');
+        setStatus(`Showing ${count.toLocaleString('en-US')} ${count === 1 ? 'game' : 'games'}`, 'ready');
+      }
+
+      function renderError() {
+        setStatus('Couldn\'t load games', 'error');
+        grid.innerHTML = `
+          <div class="state-box state-box--error" role="alert">
+            <div class="state-box__icon" aria-hidden="true">${ERROR_ICON}</div>
+            <h2>Couldn't load games</h2>
+            <p>We couldn't reach the FreeToGame catalog for this tab. Check your connection and try again.</p>
+            <button type="button" class="retry-btn" data-retry>
+              ${RETRY_ICON}
+              <span>Retry</span>
+            </button>
+          </div>`;
+        grid.setAttribute('aria-busy', 'false');
+      }
+
+      /* ============================================================
+         Tab loading lifecycle
+         ============================================================ */
+      function loadTab(tabId, options) {
+        const settings = options || {};
+        const tab = TABS.find((item) => item.id === tabId);
+        if (!tab) return;
+
+        // 1. Cancel any in-flight request from the previous tab.
+        if (activeController) {
+          activeController.abort();
+          activeController = null;
+        }
+
+        const requestId = ++latestRequestId;
+        activeTabId = tab.id;
+        updateTabs(tab);
+
+        // 2. Serve fresh cached data immediately, if present.
+        const cachedGames = settings.force ? null : readCache(tab.id);
+        if (cachedGames !== null) {
+          renderGames(cachedGames);
+          return;
+        }
+
+        // 3. Otherwise show skeletons and fetch with a fresh AbortController.
+        const controller = new AbortController();
+        activeController = controller;
+        renderLoading();
+
+        (async function () {
+          try {
+            const games = await fetchGames(tab, controller.signal);
+
+            // Ignore anything that finished after a newer tab switch or abort.
+            if (requestId !== latestRequestId || controller.signal.aborted) return;
+
+            writeCache(tab.id, games);
+            renderGames(games);
+          } catch (error) {
+            if (isAbortError(error, controller.signal) || requestId !== latestRequestId) return;
+
+            const directUrl = `${API_BASE}${tab.endpoint}`;
+            console.error(`[Babikir's Games] Failed to load "${tab.label}" from ${directUrl}:`, error);
+            if (error && typeof error === 'object') {
+              if (error.directError) console.error('[Babikir\'s Games] Direct API request error:', error.directError);
+              if (error.proxyError) console.error('[Babikir\'s Games] CORS proxy request error:', error.proxyError);
+            }
+
+            renderError();
+          } finally {
+            if (activeController === controller) activeController = null;
+          }
+        })();
+      }
+
+      /* ============================================================
+         Event wiring
+         ============================================================ */
+      tabsEl.addEventListener('click', (event) => {
+        const button = event.target instanceof Element ? event.target.closest('[role="tab"]') : null;
+        if (!button || !tabsEl.contains(button)) return;
+
+        const tabId = button.dataset.tab;
+        if (!tabId || tabId === activeTabId) return;
+        loadTab(tabId);
+      });
+
+      tabsEl.addEventListener('keydown', (event) => {
+        const currentTab = event.target instanceof Element ? event.target.closest('[role="tab"]') : null;
+        if (!currentTab) return;
+
+        const tabButtons = Array.from(tabsEl.querySelectorAll('[role="tab"]'));
+        const currentIndex = tabButtons.indexOf(currentTab);
+        if (currentIndex === -1) return;
+
+        let nextIndex = null;
+        switch (event.key) {
+          case 'ArrowRight':
+            nextIndex = (currentIndex + 1) % tabButtons.length;
+            break;
+          case 'ArrowLeft':
+            nextIndex = (currentIndex - 1 + tabButtons.length) % tabButtons.length;
+            break;
+          case 'Home':
+            nextIndex = 0;
+            break;
+          case 'End':
+            nextIndex = tabButtons.length - 1;
+            break;
+          default:
+            return;
+        }
+
+        event.preventDefault();
+        const nextTab = tabButtons[nextIndex];
+        nextTab.focus();
+        if (nextTab.dataset.tab && nextTab.dataset.tab !== activeTabId) {
+          loadTab(nextTab.dataset.tab);
+        }
+      });
+
+      // Retry button is re-created with each error state, so delegate the click.
+      grid.addEventListener('click', (event) => {
+        const retryButton = event.target instanceof Element ? event.target.closest('[data-retry]') : null;
+        if (retryButton && activeTabId) {
+          loadTab(activeTabId, { force: true });
+        }
+      });
+
+      /* ============================================================
+         Boot
+         ============================================================ */
+      renderTabs();
+      loadTab(DEFAULT_TAB_ID);
+    })();
+  </script>
+</body>
+</html>
